@@ -6,7 +6,7 @@
 |---|---|---|
 | **Step 1** | Program implementation (Maven) | Pair 3 — Alba de la Mata Domínguez & Rafael Camilo Rubio Quintero |
 | **Step 2** | Test case design (theoretical exercise) | Pair 1 — Antonio Natán Fechete Carpea & Patricia Camacho Rivallo |
-| **Step 3** | JUnit 5 implementation, Surefire & JaCoCo | Pair 2 — Åsta Emilie Bergym & Victoria Rodríguez Álamo |
+| **Step 3** | JUnit 5 implementation, Surefire & JaCoCo | Pair 2 — Åsta Emilie Bergum & Victoria Rodríguez Álamo |
 
 - **Step 2 document (PDF):** *(añadir aquí el enlace al archivo `ISO2-2026-GrupoA01-Testing-P3.pdf`)*
 - **Branching workflow:** dedicated hotfix branch `hotfix/junit-tests` created from `develop`.
