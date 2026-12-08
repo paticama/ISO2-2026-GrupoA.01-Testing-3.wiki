@@ -8,8 +8,7 @@
 | **Step 2** | Test case design (theoretical exercise) | Pair 1 — Antonio Natán Fechete Carpea & Patricia Camacho Rivallo |
 | **Step 3** | JUnit 5 implementation, Surefire & JaCoCo | Pair 2 — Åsta Emilie Bergum & Victoria Rodríguez Álamo |
 
-- **Step 2 document (PDF):** *(añadir aquí el enlace al archivo `ISO2-2026-GrupoA01-Testing-P3.pdf`)*
-- **Branching workflow:** dedicated hotfix branch `hotfix/junit-tests` created from `develop`.
+- **Step 2 document (PDF):** [ISO2-2026-GrupoA01-Testing-P3.pdf](https://github.com/paticama/ISO2-2026-GrupoA.01-Testing-2/blob/main/ISO2-2026-GrupoA01-Testing-P2.pdf)- **Branching workflow:** dedicated hotfix branch `hotfix/junit-tests` created from `develop`.
 
 ---
 
