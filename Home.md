@@ -13,16 +13,28 @@
 
 ---
 
-## Test Suite Implemented (`src/test/java/iso2/irrigation`)
+## Step 2 — Test Case Design Summary (Pair 1)
 
-All tests are implemented with **JUnit 5** (`junit-jupiter 5.10.2`) and cover the test units, equivalence classes, boundary values, error guessing combinations (`EG1`–`EG6`), Each-Use, Pairwise, Decision Coverage (`D1`–`D12`), and MC/DC:
+| Technique | Section | Test Cases |
+|---|---|---:|
+| Maximum Combinatorial | Sec. 5 | 3529 (`648` TU1 + `2881` TU2) |
+| Each-Use (each value at least once) | Sec. 6 | 33 (`16` TU1 + `17` TU2) |
+| Pairwise Coverage (IPO / PICT) | Sec. 7 | 209 (`48` TU1 + `161` TU2) |
+| Decision Coverage (`D1`–`D12`) | Sec. 8 | 12 (`DC-01`–`DC-12`) |
+| MC/DC Coverage (7 compound decisions) | Sec. 9 | 22 (`MC-01`–`MC-22`) |
 
-| Test Class | Target Unit | Tests | Techniques Covered |
+---
+
+## Step 3 — Test Suite Implemented (`src/test/java/iso2/irrigation`)
+
+All tests are implemented with **JUnit 5** (`junit-jupiter 5.10.2`) and reproduce every single test case and ID from Pair 1's Step 2 document, plus UI tests for `ConsoleApp`:
+
+| Test Class | Target Unit | Tests | Design Sections Covered |
 |---|---|---:|---|
-| `domain/SensorReadingTest.java` | **TU1** (`SensorReading`) | 30 | EC, BVA, EG (`NaN`, `±Infinity`, `null`, validation order), Each-Use, Decision Coverage & MC/DC (`D10`–`D12`) |
-| `domain/IrrigationAdvisorTest.java` | **TU2** (`IrrigationAdvisor`, `IrrigationAction`) | 64 | Each-Use (all final values of `m`, `t`, `r`, `time`), Error Guessing (`EG1`–`EG6`), Pairwise interactions, Decision Coverage (`D1`–`D9`), MC/DC (`D1`, `D4`, `D5`, `D6`, `D9`) |
-| `ui/ConsoleAppTest.java` | `ConsoleApp` (UI) | 13 | Injected `BufferedReader` / `PrintStream`: valid inputs, comma decimals (`25,5`), `y`/`yes`/`n`/`no`, invalid format, domain errors, EOF |
-| **Total** | | **107** | |
+| `domain/SensorReadingTest.java` | **TU1** (`SensorReading`) | 76 | Sec. 6 (`TC-TU1-01..16`), Sec. 7 (`PW1-01..48`), Sec. 8 (`DC-01..04`), Sec. 9 (`MC-16..22` + validation order) |
+| `domain/IrrigationAdvisorTest.java` | **TU2** (`IrrigationAdvisor`, `IrrigationAction`) | 208 | Sec. 4 (`EG1`–`EG6`), Sec. 6 (`TC-TU2-01..17`), Sec. 7 (`PW2-001..161`), Sec. 8 (`DC-05..12`), Sec. 9 (`MC-01..15`), enum descriptions |
+| `ui/ConsoleAppTest.java` | `ConsoleApp` (UI) | 13 | Injected `BufferedReader` / `PrintStream`: valid inputs, comma decimals (`25,5`), `y`/`yes`/`n`/`no`, invalid formats, domain errors, EOF |
+| **Total** | | **297** | |
 
 ---
 
@@ -31,12 +43,12 @@ All tests are implemented with **JUnit 5** (`junit-jupiter 5.10.2`) and cover th
 Command executed:
 
 ```bash
-mvn clean test
+mvn test
 ```
 
 | Metric | Value |
 |---|---:|
-| **Tests run** | **107** |
+| **Tests run** | **297** |
 | **Failures** | **0** |
 | **Errors** | **0** |
 | **Skipped** | **0** |
@@ -61,6 +73,6 @@ Generated at `target/site/jacoco/index.html` (`jacoco-maven-plugin 0.8.12`).
 
 ## Conclusions
 
-- The required **80% minimum coverage threshold** is amply exceeded (**94.7%** instruction coverage and **100%** branch coverage across the entire project).
-- All critical business-logic classes (`IrrigationAdvisor` and `SensorReading`) achieve **100% instruction, branch, line, and method coverage**.
+- The required **80% minimum coverage threshold** is amply exceeded (**94.7%** instruction coverage, **100%** branch coverage, **95.7%** line coverage, and **90.5%** method coverage).
+- All critical business-logic classes (`IrrigationAdvisor` and `SensorReading`) and `ConsoleApp` achieve **100% instruction, branch, line, and method coverage**.
 - Only `Main.main` remains uncovered because it solely wires `System.in` / `System.out` and delegates execution to `ConsoleApp`.
